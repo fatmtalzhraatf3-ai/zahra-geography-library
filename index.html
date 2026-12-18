@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة الزهراء الجغرافية — دليلك للوصول إلى المصادر الجغرافية</title>
+<meta name="description" content="فهرس بحثي للأدب الجغرافي العربي: رسائل ماجستير ودكتوراه، وأبحاث محلية ودولية، وكتب، وأدلة إعداد الخطط البحثية، مع رابط لكل عمل إلى مصدره.">
+<meta name="theme-color" content="#0e5c46">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#results">تخطَّ إلى النتائج</a>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ز</span>
+      <div>
+        <h1 class="wordmark">مكتبة الزهراء الجغرافية</h1>
+        <p class="tagline">دليلك للوصول إلى المصادر الجغرافية</p>
+      </div>
+    </div>
+
+    <p class="lede">فهرس بحثي للأدب الجغرافي العربي: رسائل الماجستير والدكتوراه، والأبحاث المحلية والدولية، والكتب، وأدلة إعداد الخطط البحثية. لكل عملٍ صفحةٌ في مصدره الأصلي، وللمكتبة أن تُوصِّلك إليه لا أن تحتفظ بنسخة منه.</p>
+
+    <div class="searchbar">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.24 4.24 1.42-1.42-4.24-4.24A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
+      <label class="sr-only" for="q">ابحث في الفهرس</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في العنوان أو المؤلف أو الوصف…" aria-describedby="count">
+      <button id="clear-q" class="clear" type="button" aria-label="مسح البحث" hidden>×</button>
+    </div>
+
+    <ul class="stats" id="stats">
+      <li><strong id="stat-total">—</strong><span>عمل مُفهرَس</span></li>
+      <li><strong id="stat-branches">—</strong><span>فرعًا من فروع الجغرافيا</span></li>
+      <li><strong dir="ltr">1920–2026</strong><span>مدى زمني</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- المساعد البحثي -->
+  <section class="assistant" id="assistant" aria-labelledby="assistant-title">
+    <div class="assistant-head">
+      <h2 id="assistant-title">المساعد البحثي</h2>
+      <p class="assistant-sub">قل لنا تخصصك، ويقترح عليك زوايا بحث، وكلمات مفتاحية للبحث، ومسار قراءة من داخل الفهرس.</p>
+    </div>
+
+    <form class="assistant-form" id="assistant-form">
+      <label class="sr-only" for="specialty">التخصص</label>
+      <input id="specialty" type="text" autocomplete="off" placeholder="اكتب تخصصك… مثال: جغرافيا حضرية، أو المناخ والتغيرات">
+      <select id="branch-pick" aria-label="اختر فرعًا">
+        <option value="">أو اختر فرعًا</option>
+      </select>
+      <button type="submit" class="btn primary">اقترح لي</button>
+    </form>
+
+    <div id="assistant-out" class="assistant-out" aria-live="polite">
+      <p class="assistant-hint">اختر فرعًا أو اكتب تخصصك لتبدأ. المساعد يعمل من فهرس المكتبة ومن قواعد بحثية مُعَدَّة لكل فرع، وليس محادثة عامة.</p>
+    </div>
+  </section>
+
+  <!-- أدوات التصفية -->
+  <section class="toolbar" aria-label="تصفية النتائج">
+    <div class="toolbar-row">
+      <div class="field">
+        <label for="f-type">النوع</label>
+        <select id="f-type"><option value="">كل الأنواع</option></select>
+      </div>
+      <div class="field">
+        <label for="f-decade">العقد</label>
+        <select id="f-decade"><option value="">كل العقود</option></select>
+      </div>
+      <div class="field grow">
+        <label for="f-inst">الجهة</label>
+        <select id="f-inst"><option value="">كل الجهات</option></select>
+      </div>
+      <div class="field">
+        <label for="f-sort">الترتيب</label>
+        <select id="f-sort">
+          <option value="new">الأحدث أولًا</option>
+          <option value="old">الأقدم أولًا</option>
+          <option value="az">أبجديًا</option>
+        </select>
+      </div>
+      <button id="reset" class="btn ghost" type="button">تصفير</button>
+    </div>
+
+    <div class="chips" id="branch-chips" role="group" aria-label="الفروع"></div>
+  </section>
+
+  <section id="results" class="results" aria-labelledby="count">
+    <div class="results-head">
+      <p id="count" class="count" role="status" aria-live="polite">…</p>
+      <p class="results-note">كل سجل مرتبط بمصدره؛ التاريخ والمؤلف والجهة كما وردت في المصدر نفسه.</p>
+    </div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty" hidden>
+      <p>لا توجد نتائج مطابقة.</p>
+      <p class="muted">جرّب كلمة أعم، أو أزل أحد المرشحات.</p>
+      <button class="btn ghost" type="button" id="empty-reset">إزالة المرشحات</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>عن المكتبة</h2>
+      <p>مكتبة الزهراء الجغرافية فهرسٌ بحثي، لا مخزنُ ملفات. غايتها أن تُقرِّب الباحث العربي من مصادره: تجمع في مكان واحد أطروحات الجغرافيا وأبحاثها وكتبها، وتصنّفها حسب الفروع والعقود، وتدلّ على موضع كل عمل.</p>
+      <p>النسخة الأولى موجَّهة إلى الجغرافيا العربية، وثقَلها للجامعات المصرية، وتمتد من عشرينيات القرن الماضي إلى اليوم.</p>
+    </div>
+    <div>
+      <h2>المصادر والتحقق</h2>
+      <p>بيانات السجلات مأخوذة من صفحات المصدر نفسها، لا من الذاكرة ولا من التخمين:</p>
+      <ul class="src-list">
+        <li><a href="https://search.mandumah.com" target="_blank" rel="noopener">دار المنظومة</a> — سجلات الرسائل والأبحاث (العنوان، المؤلف، الجامعة، السنة).</li>
+        <li><a href="https://www.hindawi.org" target="_blank" rel="noopener">مؤسسة هنداوي</a> — كتب جغرافية كاملة النص ومتاحة مجانًا.</li>
+        <li><a href="https://www.waqfeya.net" target="_blank" rel="noopener">المكتبة الوقفية</a> — نسخ مصوّرة من كتب جغرافية.</li>
+        <li><a href="https://www.crossref.org" target="_blank" rel="noopener">Crossref / DOI</a> — الأبحاث الدولية وأرقامها المميِّزة.</li>
+        <li>مواقع جامعات عربية — أدلة إعداد الخطط البحثية ومقررات مناهج البحث.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>حقوق النشر</h2>
+      <p>لا تستضيف المكتبة أي نصٍّ محميٍّ بحقوق النشر، ولا تنسخ ملفات PDF. كل ما تقدّمه هو وصفٌ ببليوغرافي ورابطٌ إلى الجهة التي تنشر العمل أو تفهرسه. النصوص الكاملة تُقرأ من مصادرها.</p>
+      <p>إن كان عملٌ منها لك وترغب في تصحيح بياناته أو إزالته، فالتصحيح يبدأ من صفحة المصدر، ويسعدنا تحديث السجل بعد ذلك.</p>
+    </div>
+    <div>
+      <h2>عن المساعد البحثي</h2>
+      <p>المساعد يعمل داخل الصفحة من دون سيرفر ومن دون حساب: يطابق تخصصك مع فرعٍ من فروع الفهرس، ثم يعرض زوايا بحث وكلمات مفتاحية ومسار قراءة مبنيًّا على السجلات نفسها. ليس نموذج محادثة عامًّا، ولا يجيب عن أسئلة خارج نطاق المكتبة.</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>مكتبة الزهراء الجغرافية · نسخة أولى · <span id="build-date">2026</span></p>
+    <p>صُنعت لخدمة الباحثين في الجغرافيا.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
